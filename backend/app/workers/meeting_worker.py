@@ -18,6 +18,7 @@ from app.services.consensus_service import ConsensusService
 from app.services.drift_service import DriftService
 from app.services.extraction_service import ExtractionService
 from app.services.grounding_service import GroundingService
+from app.services.minutes_service import MinutesService
 from app.services.transcript_parser import ParsedSegment, TranscriptParserService
 from app.services.zombie_service import ZombieService
 
@@ -241,6 +242,10 @@ async def process_meeting_pipeline(db: AsyncSession, meeting_id: int) -> Meeting
         await tracker.extract_commitments(db, meeting)
         if meeting.series_id:
             await tracker.run_followup_check(db, meeting)
+
+        meeting = await repo.get_by_id(db, meeting_id)
+        assert meeting is not None
+        await MinutesService(llm=llm).generate_minutes(db, meeting)
 
         meeting.status = "completed"
         meeting.progress = 100

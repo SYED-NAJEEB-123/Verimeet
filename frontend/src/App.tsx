@@ -15,6 +15,7 @@ const DecisionsAtRiskPage = lazy(() => import("./pages/DecisionsAtRiskPage").the
 const SearchPage = lazy(() => import("./pages/SearchPage").then((m) => ({ default: m.SearchPage })));
 const EvaluationPage = lazy(() => import("./pages/EvaluationPage").then((m) => ({ default: m.EvaluationPage })));
 const SeriesCommitmentsPage = lazy(() => import("./pages/SeriesCommitmentsPage").then((m) => ({ default: m.SeriesCommitmentsPage })));
+const MeetingMinutesPage = lazy(() => import("./pages/MeetingMinutesPage").then((m) => ({ default: m.MeetingMinutesPage })));
 
 const queryClient = new QueryClient({
   defaultOptions: { queries: { refetchOnWindowFocus: false, retry: 1 } },
@@ -48,6 +49,7 @@ export function App() {
             <Route path="/series" element={<RequireAuth><SeriesCommitmentsPage /></RequireAuth>} />
             <Route path="/series/:id/commitments" element={<RequireAuth><SeriesCommitmentsPage /></RequireAuth>} />
             <Route path="/meetings/:id" element={<RequireAuth><MeetingDetailPage /></RequireAuth>} />
+            <Route path="/meetings/:id/minutes" element={<RequireAuth><MeetingMinutesPage /></RequireAuth>} />
             <Route path="/meetings/:id/review" element={<RequireAuth><ReviewPage /></RequireAuth>} />
             <Route path="/tasks" element={<RequireAuth><TasksKanbanPage /></RequireAuth>} />
             <Route path="/timeline" element={<RequireAuth><DecisionTimelinePage /></RequireAuth>} />

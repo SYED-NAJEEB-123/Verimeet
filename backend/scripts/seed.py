@@ -28,6 +28,7 @@ from app.services.commitment_tracker_service import CommitmentTrackerService
 from app.services.consensus_service import ConsensusService
 from app.services.drift_service import DriftService
 from app.services.grounding_service import GroundingService
+from app.services.minutes_service import MinutesService
 from app.services.transcript_parser import ParsedSegment, TranscriptParserService
 from app.services.zombie_service import ZombieService
 
@@ -247,6 +248,7 @@ async def seed_database(db: AsyncSession) -> None:
     drift_svc = DriftService(llm)
     zombie_svc = ZombieService()
     tracker_svc = CommitmentTrackerService(llm=llm)
+    minutes_svc = MinutesService(llm=llm)
 
     default_series = Series(
         name="Product & Platform Sync",
@@ -429,6 +431,9 @@ async def seed_database(db: AsyncSession) -> None:
         await tracker_svc.extract_commitments(db, meeting)
         if idx > 0:
             await tracker_svc.run_followup_check(db, meeting)
+        meeting = await repo.get_by_id(db, meeting.id)
+        assert meeting is not None
+        await minutes_svc.generate_minutes(db, meeting)
         await db.commit()
 
     print("Seeded 4 sample meetings, users, drift flags, and zombie tasks.")

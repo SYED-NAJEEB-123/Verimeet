@@ -8,6 +8,7 @@ from app.schemas.commitment_tracker import (
     CommitmentExtractionPayload,
     FollowupVerifyLLMResult,
 )
+from app.schemas.minutes import MinutesLLMPayload
 from app.schemas.extraction import (
     DriftExplanationPayload,
     ExtractionPayload,
@@ -64,6 +65,8 @@ class MockLLMProvider(LLMProvider):
             return schema.model_validate(self._score_commitment_clarity(prompt))
         if schema is FollowupVerifyLLMResult:
             return schema.model_validate(self._verify_followup(prompt))
+        if schema is MinutesLLMPayload:
+            return schema.model_validate(self._generate_minutes(prompt))
         raise ValueError(f"MockLLMProvider does not support schema {schema.__name__}")
 
     def _extract_meeting(self, prompt: str) -> dict:
@@ -410,6 +413,88 @@ class MockLLMProvider(LLMProvider):
             "evidence_segment_index": top["segment_index"],
             "evidence_snippet": top["text"],
             "rationale": f"Commitment topic appeared in {top['speaker']}'s segment.",
+        }
+
+    def _generate_minutes(self, prompt: str) -> dict:
+        segments = _parse_prompt_segments(prompt)
+        if not segments:
+            return {
+                "attendees": ["Not mentioned"],
+                "agenda_topics": [],
+                "open_issues": ["Not mentioned"],
+                "next_meeting_date": "Not mentioned",
+            }
+
+        seen_speakers: list[str] = []
+        for s in segments:
+            spk = s["speaker"].strip()
+            if spk and spk not in seen_speakers:
+                seen_speakers.append(spk)
+        attendees = seen_speakers if seen_speakers else ["Not mentioned"]
+
+        # Group segments chronologically into concise agenda topics
+        topics_order: list[str] = []
+        grouped: dict[str, list[dict]] = {}
+        for s in segments:
+            topic = self._infer_topic(s["text"].lower())
+            if topic == "General Decision" and topics_order:
+                topic = topics_order[-1]
+            if topic not in grouped:
+                topics_order.append(topic)
+                grouped[topic] = []
+            grouped[topic].append(s)
+
+        agenda_topics = []
+        for topic in topics_order[:5]:
+            segs = grouped[topic]
+            start_sec = float(segs[0]["start_time"])
+            mins, secs = divmod(int(start_sec), 60)
+            ts_str = f"{mins:02d}:{secs:02d}"
+            bullets = []
+            for s in segs[:4]:
+                txt = s["text"].strip().rstrip(".")
+                low = txt.lower()
+                if any(w in low for w in ("wait", "hold on", "concern", "blocker", "cannot", "can't", "risk")):
+                    bullets.append(f"{s['speaker']} raised a concern: \"{txt}\".")
+                elif any(w in low for w in ("agree", "sounds good", "approved", "confirmed", "+1", "works for me")):
+                    bullets.append(f"{s['speaker']} expressed agreement on the proposal.")
+                elif any(w in low for w in ("i'll", "i will", "will ", "can you", "need to")):
+                    bullets.append(f"{s['speaker']} addressed an action item: \"{txt}\".")
+                else:
+                    bullets.append(f"{s['speaker']} stated: \"{txt}\".")
+            agenda_topics.append(
+                {
+                    "topic": topic,
+                    "timestamp": ts_str,
+                    "start_seconds": start_sec,
+                    "discussion_points": bullets,
+                }
+            )
+
+        open_issues = []
+        for s in segments:
+            low = s["text"].lower()
+            if any(k in low for k in ("blocker", "still open", "haven't finished", "not ready", "concern", "risk", "unverified")) or s["text"].strip().endswith("?"):
+                open_issues.append(f"{s['speaker']}: {s['text'].strip()}")
+        if not open_issues:
+            open_issues = ["Not mentioned"]
+
+        next_meeting_date = "Not mentioned"
+        for s in segments:
+            m = re.search(
+                r"(?:next\s+(?:meeting|sync|check-?in|review)\s*(?:is|on|scheduled\s+for)?\s*[:\-]?\s*)([A-Za-z0-9, /-]{3,40})",
+                s["text"],
+                re.IGNORECASE,
+            )
+            if m:
+                next_meeting_date = m.group(1).strip(" .")
+                break
+
+        return {
+            "attendees": attendees,
+            "agenda_topics": agenda_topics,
+            "open_issues": open_issues[:6],
+            "next_meeting_date": next_meeting_date,
         }
 
     @staticmethod

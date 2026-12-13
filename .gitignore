@@ -16,7 +16,8 @@ data/evaluation_outputs/
 # Model & HuggingFace / Whisper caches
 .cache/
 .huggingface/
-models/
+/models/
+model_cache/
 *.pt
 *.bin
 *.safetensors

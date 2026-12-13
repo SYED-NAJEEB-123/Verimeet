@@ -13,6 +13,7 @@ from app.routers import (
     demo,
     evaluation,
     meetings,
+    minutes,
     search,
     tasks,
 )
@@ -43,6 +44,7 @@ def create_app() -> FastAPI:
 
     app.include_router(auth.router)
     app.include_router(meetings.router)
+    app.include_router(minutes.router)
     app.include_router(commitments.router)
     app.include_router(action_items.router)
     app.include_router(decisions.router)

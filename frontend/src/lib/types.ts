@@ -189,6 +189,47 @@ export interface SeriesCommitmentsData {
   decisions_with_followthrough: DecisionFollowThrough[];
 }
 
+export interface MinutesAgendaTopic {
+  topic: string;
+  timestamp: string;
+  start_seconds: number;
+  discussion_points: string[];
+}
+
+export interface MinutesDecisionItem {
+  statement: string;
+  consensus_label: string;
+  consensus_assessment: string;
+  consensus_score: number;
+}
+
+export interface MinutesActionItem {
+  task: string;
+  owner: string;
+  deadline: string;
+  clarity_score: number;
+}
+
+export interface MinutesContent {
+  title: string;
+  date: string;
+  duration: string;
+  attendees: string[];
+  agenda_topics: MinutesAgendaTopic[];
+  decisions: MinutesDecisionItem[];
+  action_items: MinutesActionItem[];
+  open_issues: string[];
+  next_meeting_date: string;
+}
+
+export interface MinutesRecord {
+  id: number;
+  meeting_id: number;
+  content: MinutesContent;
+  created_at: string;
+  updated_at: string;
+}
+
 export interface TaskItem {
   id: number;
   action_item_id: number | null;

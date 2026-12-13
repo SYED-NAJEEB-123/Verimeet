@@ -22,6 +22,7 @@ class MeetingRepository:
                 selectinload(Meeting.decisions).selectinload(Decision.flags),
                 selectinload(Meeting.action_items),
                 selectinload(Meeting.commitments).selectinload(Commitment.evidence_meeting),
+                selectinload(Meeting.minutes),
             )
             .where(Meeting.id == meeting_id)
         )

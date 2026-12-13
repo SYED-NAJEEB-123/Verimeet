@@ -7,6 +7,7 @@ Evidence-grounded meeting intelligence engine that verifies consensus, tracks co
 - **Consensus Integrity Analysis**: Stance-tags discussion windows (`PROPOSE`, `AGREE`, `OBJECT`, `QUESTION`, `DEFER`), tracks objection resolution, and flags `FALSE_CONSENSUS` / `CONTESTED` decisions.
 - **Commitment Follow-Through Tracker**: Extracts structured commitments (`{task, owner, deadline, deliverable, source_timestamp, source_quote}`), computes a **Clarity Score (0–100)** (`clamp(0, 100, owner(25) + deadline(25) + concrete_deliverable(20|5) + llm_specificity(0..30) - vagueness_penalty(15))`), flags vague items with rewrites, and matches open commitments across meetings in a series via `sentence-transformers` cosine similarity + LLM confirmation (`Done`, `Discussed`, `Dropped`, `Silently Ignored`).
 - **Evidence Grounding & Drift/Zombie Detection**: Fuzzy span verification ("Click-to-Proof"), cross-meeting decision drift/reversal timeline, and recurring zombie task escalation.
+- **Minutes of Meeting (MoM)**: Generates strict transcript-grounded MoM JSON (attendees, timestamped agenda, Consensus Integrity decisions, Commitment Tracker action items, open issues, next date) with preview/edit UI and PDF/DOCX export.
 - **Review Gate, Kanban & Export**: Confirm/edit/reject items before task creation, manage Kanban/list tasks, search meetings, and export Markdown/PDF reports.
 
 ## Tech Stack
@@ -44,6 +45,7 @@ React (Vite) ──▶ FastAPI Routers ──▶ Services (Extraction, Consensus
 2. Create or select a **Series** under **Commitments**, then upload a meeting recording or transcript linked to that series.
 3. Review extracted decisions, clarity scores, vague commitment rewrites, and consensus badges in **Meeting Detail** and **Review**.
 4. Open the **Commitments** tab for the series to inspect `% Done` follow-through rate, evidence snippets, and real-vs-followed-through decisions.
+5. Open **Minutes (MoM)** from any meeting to preview, edit, and export formal Minutes of Meeting as PDF or DOCX.
 
 ## API Endpoints
 | Method | Path | Purpose |
@@ -52,6 +54,8 @@ React (Vite) ──▶ FastAPI Routers ──▶ Services (Extraction, Consensus
 | `POST` | `/meetings/{id}/commitments/extract` | Extract commitments & compute clarity scores |
 | `GET` | `/series/{id}/commitments` | List series commitments, `% Done`, & decision follow-through |
 | `POST` | `/meetings/{id}/followup-check` | Match meeting transcript vs open series commitments |
+| `POST` | `/meetings/{id}/minutes/generate` | Generate structured Minutes of Meeting JSON from transcript |
+| `GET` | `/meetings/{id}/minutes?format=json\|pdf\|docx` | Preview or download Minutes of Meeting (JSON/PDF/DOCX) |
 | `GET` | `/decisions/{id}/consensus` | Inspect stance tags & objection resolutions |
 | `GET` | `/decisions/drift` | Cross-meeting `REVERSAL`, `DRIFT`, and `REPEAT` flags |
 | `GET` | `/dashboard/overview` | Meeting effectiveness metrics & zombie tasks |

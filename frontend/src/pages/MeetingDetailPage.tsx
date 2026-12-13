@@ -95,6 +95,12 @@ export const MeetingDetailPage: React.FC = () => {
                 <Download className="w-3.5 h-3.5" /> PDF
               </button>
               <Link
+                to={`/meetings/${meeting.id}/minutes`}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-[#22C55E]/50 bg-[#22C55E]/10 text-[#22C55E] font-mono text-xs hover:bg-[#22C55E]/20"
+              >
+                Minutes (MoM)
+              </Link>
+              <Link
                 to={`/meetings/${meeting.id}/review`}
                 className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded bg-[#F6F5F0] text-[#0A0B0E] font-mono text-xs font-semibold"
               >
