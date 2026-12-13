@@ -1,0 +1,129 @@
+[
+  {
+    "id": "hand-01",
+    "source": "hand_annotated",
+    "decision_statement": "Ship the customer portal on Friday.",
+    "decision_segment_index": 0,
+    "gold_label": "FALSE_CONSENSUS",
+    "segments": [
+      {"segment_index": 0, "speaker": "Maya", "start_time": 0.0, "text": "Let's launch the customer portal on Friday."},
+      {"segment_index": 1, "speaker": "Liam", "start_time": 6.0, "text": "Wait, the SSO token refresh bug is still a blocker in staging."},
+      {"segment_index": 2, "speaker": "Noah", "start_time": 12.0, "text": "I'm also concerned we haven't run load tests on billing."},
+      {"segment_index": 3, "speaker": "Maya", "start_time": 18.0, "text": "Sounds good, Friday launch is locked. Let's move to marketing."}
+    ]
+  },
+  {
+    "id": "hand-02",
+    "source": "hand_annotated",
+    "decision_statement": "Adopt PostgreSQL pgvector for meeting memory embeddings.",
+    "decision_segment_index": 0,
+    "gold_label": "EXPLICIT",
+    "segments": [
+      {"segment_index": 0, "speaker": "Elena", "start_time": 0.0, "text": "I propose we adopt PostgreSQL pgvector for decision embeddings."},
+      {"segment_index": 1, "speaker": "Marcus", "start_time": 7.0, "text": "Works for me, I agree that keeps our stack simple."},
+      {"segment_index": 2, "speaker": "Priya", "start_time": 14.0, "text": "Agreed, +1 from infra."},
+      {"segment_index": 3, "speaker": "Liam", "start_time": 20.0, "text": "Confirmed, let's do it."}
+    ]
+  },
+  {
+    "id": "hand-03",
+    "source": "hand_annotated",
+    "decision_statement": "Freeze Q3 infrastructure budget at $45k.",
+    "decision_segment_index": 0,
+    "gold_label": "EXPLICIT",
+    "segments": [
+      {"segment_index": 0, "speaker": "Marcus", "start_time": 0.0, "text": "Let's freeze the Q3 infrastructure budget at $45k."},
+      {"segment_index": 1, "speaker": "Priya", "start_time": 6.0, "text": "Wait, does that cover the staging GPU cluster?"},
+      {"segment_index": 2, "speaker": "Marcus", "start_time": 12.0, "text": "Yes, fixed that in line 4—staging GPU is already included."},
+      {"segment_index": 3, "speaker": "Priya", "start_time": 18.0, "text": "Fair enough, works for me now. Approved."},
+      {"segment_index": 4, "speaker": "Elena", "start_time": 24.0, "text": "Sounds good, I agree."}
+    ]
+  },
+  {
+    "id": "hand-04",
+    "source": "hand_annotated",
+    "decision_statement": "Switch mobile release cadence to bi-weekly Tuesdays.",
+    "decision_segment_index": 0,
+    "gold_label": "IMPLICIT",
+    "segments": [
+      {"segment_index": 0, "speaker": "Noah", "start_time": 0.0, "text": "We should probably switch mobile releases to bi-weekly Tuesdays."},
+      {"segment_index": 1, "speaker": "Maya", "start_time": 6.0, "text": "Okay, noted. Let's check the QA calendar next."},
+      {"segment_index": 2, "speaker": "Liam", "start_time": 12.0, "text": "When does QA freeze start?"}
+    ]
+  },
+  {
+    "id": "hand-05",
+    "source": "hand_annotated",
+    "decision_statement": "Deprecate v1 webhooks by end of month.",
+    "decision_segment_index": 0,
+    "gold_label": "CONTESTED",
+    "segments": [
+      {"segment_index": 0, "speaker": "Elena", "start_time": 0.0, "text": "Plan is to deprecate v1 webhooks by end of month."},
+      {"segment_index": 1, "speaker": "Noah", "start_time": 6.0, "text": "Hold on, three enterprise accounts are not ready to migrate."},
+      {"segment_index": 2, "speaker": "Priya", "start_time": 12.0, "text": "I disagree too, risk of breaking billing callbacks is too high."},
+      {"segment_index": 3, "speaker": "Liam", "start_time": 18.0, "text": "Let's defer this to next week."}
+    ]
+  },
+  {
+    "id": "hand-06",
+    "source": "hand_annotated",
+    "decision_statement": "Require 2FA for all admin accounts starting Monday.",
+    "decision_segment_index": 0,
+    "gold_label": "EXPLICIT",
+    "segments": [
+      {"segment_index": 0, "speaker": "Priya", "start_time": 0.0, "text": "I propose we require 2FA for all admin accounts starting Monday."},
+      {"segment_index": 1, "speaker": "Maya", "start_time": 5.0, "text": "Agreed, let's ship it."},
+      {"segment_index": 2, "speaker": "Noah", "start_time": 10.0, "text": "Yes, confirmed on security side."}
+    ]
+  },
+  {
+    "id": "hand-07",
+    "source": "hand_annotated",
+    "decision_statement": "Allocate $20k to paid search campaign.",
+    "decision_segment_index": 0,
+    "gold_label": "FALSE_CONSENSUS",
+    "segments": [
+      {"segment_index": 0, "speaker": "Maya", "start_time": 0.0, "text": "We'll go with allocating $20k to the paid search campaign."},
+      {"segment_index": 1, "speaker": "Marcus", "start_time": 6.0, "text": "Wait, finance has not signed off and CAC is still unverified."},
+      {"segment_index": 2, "speaker": "Maya", "start_time": 12.0, "text": "Agreed, let's lock $20k and move to hiring."}
+    ]
+  },
+  {
+    "id": "hand-08",
+    "source": "hand_annotated",
+    "decision_statement": "Use Whisper base model as default local STT.",
+    "decision_segment_index": 0,
+    "gold_label": "IMPLICIT",
+    "segments": [
+      {"segment_index": 0, "speaker": "Liam", "start_time": 0.0, "text": "I recommend we use Whisper base as the default local STT."},
+      {"segment_index": 1, "speaker": "Elena", "start_time": 5.0, "text": "How fast is it on CPU?"},
+      {"segment_index": 2, "speaker": "Liam", "start_time": 10.0, "text": "About 4x real-time with int8 quantization."}
+    ]
+  },
+  {
+    "id": "hand-09",
+    "source": "hand_annotated",
+    "decision_statement": "Cancel Thursday customer webinar.",
+    "decision_segment_index": 0,
+    "gold_label": "CONTESTED",
+    "segments": [
+      {"segment_index": 0, "speaker": "Noah", "start_time": 0.0, "text": "Let's cancel Thursday's customer webinar."},
+      {"segment_index": 1, "speaker": "Maya", "start_time": 5.0, "text": "I cannot support canceling with 400 registrants already confirmed."},
+      {"segment_index": 2, "speaker": "Elena", "start_time": 11.0, "text": "We should table this until sales weighs in."}
+    ]
+  },
+  {
+    "id": "hand-10",
+    "source": "hand_annotated",
+    "decision_statement": "Standardize API error responses on RFC 7807.",
+    "decision_segment_index": 0,
+    "gold_label": "EXPLICIT",
+    "segments": [
+      {"segment_index": 0, "speaker": "Elena", "start_time": 0.0, "text": "Let's standardize all API error responses on RFC 7807."},
+      {"segment_index": 1, "speaker": "Liam", "start_time": 5.0, "text": "Wait, will that break our mobile client parser?"},
+      {"segment_index": 2, "speaker": "Elena", "start_time": 10.0, "text": "We'll add a backward-compatible message field to mitigate that."},
+      {"segment_index": 3, "speaker": "Liam", "start_time": 15.0, "text": "Okay, fair enough, I'm in."},
+      {"segment_index": 4, "speaker": "Priya", "start_time": 20.0, "text": "Sounds good, +1."}
+    ]
+  }
+]

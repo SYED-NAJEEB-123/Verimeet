@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+*.db
+*.sqlite3
+
+# Uploads & generated evaluation artifacts
+uploads/
+backend/uploads/
+data/evaluation_outputs/
+
+# Model & HuggingFace / Whisper caches
+.cache/
+.huggingface/
+models/
+*.pt
+*.bin
+*.safetensors
+
+# Node / Frontend
+node_modules/
+frontend/node_modules/
+frontend/dist/
+
+# Environment & Secrets
+.env
+.env.local
+*.pem
+*.key

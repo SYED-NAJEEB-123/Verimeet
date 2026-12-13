@@ -1,0 +1,29 @@
+# VeriMeet Consensus Integrity Scoring & Classification Configuration
+# Used by ConsensusService and Evaluation ablation experiments.
+
+window_radius_segments: 4
+
+score_weights:
+  distinct_agreeing_speakers: 0.30
+  objection_resolution_ratio: 0.35
+  speaker_participation_coverage: 0.20
+  low_hedging_bonus: 0.15
+
+thresholds:
+  explicit_min_score: 75.0
+  implicit_min_score: 52.0
+  false_consensus_max_score: 48.0
+  min_distinct_agreeing_for_explicit: 2
+
+commitment_weights:
+  explicit_owner: 25
+  explicit_deadline: 25
+  firm_modal_verb: 25
+  owner_acceptance_in_transcript: 25
+  soft_hedge_penalty: 20
+  needs_clarification_threshold: 60
+
+drift_thresholds:
+  repeat_similarity: 0.86
+  drift_similarity: 0.62
+  zombie_min_occurrences: 2
